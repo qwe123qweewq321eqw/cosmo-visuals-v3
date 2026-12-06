@@ -1,18 +1,3 @@
-// --- ФИКС ДЛЯ ОШИБКИ 429 TOO MANY REQUESTS ---
-allprojects {
-    buildscript {
-        repositories {
-            mavenCentral()
-            maven { url = 'https://maven.fabricmc.net/' }
-        }
-    }
-    repositories {
-        mavenCentral()
-        maven { url = 'https://maven.fabricmc.net/' }
-    }
-}
-// ----------------------------------------------
-
 plugins {
 	id 'net.fabricmc.fabric-loom' version "${loom_version}"
 	id 'maven-publish'
@@ -34,7 +19,7 @@ dependencies {
 	// Fabric API. This is technically optional, but you probably want it anyway.
 	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
     
-    // Твои библиотеки из папки libs (если они там нужны)
+    // Твои библиотеки из папки libs
     implementation fileTree(dir: 'libs', include: ['*.jar'])
     
     // Твои зависимости из изначального файла
